@@ -72,8 +72,6 @@ campoTexto.addEventListener('input', (event) => {
 
 
 
-/*Atividade 2.2: Contador de Caracteres ao Vivo*/
-
 
 
 
@@ -97,6 +95,38 @@ campoTexto.addEventListener('input', (event) => {
 
 // Escreva o código do Bloco 3 abaixo (você vai evoluí-lo no Bloco 4):
 
+ /*Resposta 3.1: Bloqueando o Recarregamento da Página*/
+ 
+ const formInscricao = document.querySelector("#form-inscricao");
+ const nomeInput = document.querySelector("#input-nome");
+ const inputEmail = document.querySelector("#input-email");
+ const formularioMensagem = document.querySelector("#mensagem-formulario");
+
+
+ formInscricao.addEventListener ('submit', (event) =>{
+  event.preventDefault();
+  const nome = nomeInput.value.trim();
+  const email = inputEmail.value.trim();
+
+  formularioMensagem.textContent = `Inscrição confirmada para ${nome} ${email}`;
+
+  if (nome == '' || email == '' || !email.includes ('@')) {
+    formularioMensagem.textContent = "Preencha nome e um e-mail válido!"
+    formularioMensagem.classList.add ('msg-erro')
+    return;
+  }
+
+  formularioMensagem.classList.add ('msg-sucesso')
+  formInscricao.reset();
+
+ });
+ 
+
+
+
+
+
+/*Resposta 3.2: Captura de Valores e Confirmação*/
 
 
 
@@ -116,3 +146,5 @@ campoTexto.addEventListener('input', (event) => {
      • Aplique a classe "msg-sucesso" (removendo "msg-erro") em #mensagem-formulario.
      • Limpe os campos do formulário automaticamente usando form.reset().
    ========================================================================== */
+
+   /*Atividade 4.1: Validação de Campos Obrigatórios*/
